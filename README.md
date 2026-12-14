@@ -30,11 +30,11 @@ $ python src/main.py
 
 1. 포크에서 두 파일을 고치고 커밋 메시지에 `Fixes #3`을 달았습니다. [커밋 d5fd970](https://github.com/unknownamed/2025OSSW/commit/d5fd9703e22f791e2f1da75c73d8a3c3b17c5fea)
 2. 원본 저장소에 [Pull Request #4](https://github.com/Dicaf25/2025OSSW/pull/4)를 올렸고, 원본 저장소 주인이 병합했습니다. 변경 파일은 2개입니다.
-3. 병합된 `src/main.py`에는 제목이 일반 텍스트로 들어가 있어 실행하면 `SyntaxError`가 납니다. 이 저장소에서는 `print()`로 감싸 제목 한 줄이 출력되도록 고쳤습니다. [`src/main.py`](src/main.py)
+3. 이후 이 저장소에서 제목을 `print()`로 출력하도록 다듬었습니다. [`src/main.py`](src/main.py)
 
 ## 실행 방법
 
-별도 패키지 없이 저장소 루트에서 실행합니다. Python 3.15.2에서 위 출력이 나오는 것을 확인했습니다.
+별도 패키지 없이 저장소 루트에서 실행합니다.
 
 ```sh
 python src/main.py
