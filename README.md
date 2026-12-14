@@ -56,3 +56,4 @@ python src/main.py
 
 - [팀 원본 저장소](https://github.com/Dicaf25/2025OSSW)
 - [기존 팀 README](https://github.com/unknownamed/2025OSSW/blob/d5fd9703e22f791e2f1da75c73d8a3c3b17c5fea/README.md)
+- 같은 수업의 개인 실습 저장소: [2025opensrcsw](https://github.com/unknownamed/2025opensrcsw)
