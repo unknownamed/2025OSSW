@@ -1,31 +1,58 @@
 # 오픈소스 소프트웨어 · 이슈에서 병합까지
 
-작은 프로그램 변경을 팀원이 요청했을 때, 이슈가 코드 수정과 병합으로 이어지는 과정을 연습한 수업 저장소입니다. 예제로 쓴 작품은 고급자료구조 수업을 드라마로 각색한 〈고급자료구조에서 살아남기〉입니다.
+팀원이 올린 이슈를 받아 코드를 고치고 Pull Request로 병합하는 과정을 연습한 오픈소스 소프트웨어 수업 저장소입니다. 예제로 쓴 작품은 고급자료구조 수업을 드라마로 각색한 〈고급자료구조에서 살아남기〉이고, 프로그램을 실행하면 작품 제목이 출력됩니다.
 
-요청 내용은 두 가지였습니다. 프로그램을 실행하면 작품 제목이 나오고, 저장소 첫 화면에서는 줄거리를 읽을 수 있어야 했습니다. 팀원의 요청, 황대겸의 수정, 팀 원본에 반영된 결과를 아래 링크에서 순서대로 확인할 수 있습니다.
+```text
+$ python src/main.py
+고급자료구조에서 살아남기
+```
 
-## 직접 실행해 보기
+`Python` · `Git` · `GitHub Issues / Pull Request`
 
-별도 패키지 없이 저장소 루트에서 실행합니다.
+| 항목 | 내용 |
+| --- | --- |
+| 기간 | 2025년 9월 18일 ~ 11월 6일 (원본 저장소 커밋 기준) |
+| 형태 | 수업 협업 실습, 팀원 저장소를 포크해 진행 |
+| 맡은 부분 | 이슈 #3 처리와 Pull Request #4 |
+
+## 주요 내용
+
+| 단계 | 연습한 것 |
+| --- | --- |
+| 이슈 | 버그([#1](https://github.com/Dicaf25/2025OSSW/issues/1))와 수정 요청([#3](https://github.com/Dicaf25/2025OSSW/issues/3))을 이슈로 남기기 |
+| 브랜치·병합 | 기능 브랜치를 만들어 Pull Request로 병합하기 ([#2](https://github.com/Dicaf25/2025OSSW/pull/2)), 3-way merge |
+| 되돌리기 | `revert`로 커밋을 되돌리고 `tests/`에 결과 기록 |
+| 이슈 연결 | 커밋 메시지의 `Fixes #3`로 이슈와 변경을 연결 |
+
+## 내가 한 일
+
+팀원이 연 [이슈 #3](https://github.com/Dicaf25/2025OSSW/issues/3)은 `src/main.py`에 드라마 이름을 쓰고, `README.md`에 드라마 내용을 한 문장으로 요약해 달라는 요청이었습니다.
+
+1. 포크에서 두 파일을 고치고 커밋 메시지에 `Fixes #3`을 달았습니다. [커밋 d5fd970](https://github.com/unknownamed/2025OSSW/commit/d5fd9703e22f791e2f1da75c73d8a3c3b17c5fea)
+2. 원본 저장소에 [Pull Request #4](https://github.com/Dicaf25/2025OSSW/pull/4)를 올렸고, 원본 저장소 주인이 병합했습니다. 변경 파일은 2개입니다.
+3. 병합된 `src/main.py`에는 제목이 일반 텍스트로 들어가 있어 실행하면 `SyntaxError`가 납니다. 이 저장소에서는 `print()`로 감싸 제목 한 줄이 출력되도록 고쳤습니다. [`src/main.py`](src/main.py)
+
+## 실행 방법
+
+별도 패키지 없이 저장소 루트에서 실행합니다. Python 3.15.2에서 위 출력이 나오는 것을 확인했습니다.
 
 ```sh
 python src/main.py
 ```
 
+## 구조
+
 ```text
-고급자료구조에서 살아남기
+.
+├── src/
+│   ├── main.py          # 드라마 제목을 출력
+│   └── ai_support.py    # AI 기능 브랜치(PR #2)에서 추가된 예제
+├── tests/               # revert 실습 결과 파일
+├── README.md
+└── README.txt
 ```
 
-## 팀에서 병합한 내용과 포크에서 실행한 결과
+## 참고
 
-이 과제의 팀원이 남긴 변경 요청 한 건에서 시작한 과제입니다. 요청의 완료 조건도 둘이었습니다. 방문자는 소개 문서에서 줄거리를 읽을 수 있어야 하고, 프로그램을 실행한 사람은 화면에서 제목을 볼 수 있어야 했습니다.
-
-문서에 제목이 있는지와 Python이 제목을 출력하는지는 별도로 확인해야 합니다. 팀에 병합된 버전의 `src/main.py`에는 제목이 일반 텍스트로 들어 있었습니다. 이 포크에서는 같은 제목을 `print`의 문자열 인자로 넣었습니다. 저장소 루트에서 실행했을 때 표준 출력에 남는 한 줄은 **고급자료구조에서 살아남기**입니다. 원래 제출된 변경은 팀 PR에서, 실행 가능한 예제는 이 포크의 소스에서 대조할 수 있습니다. [팀이 검토한 변경](https://github.com/Dicaf25/2025OSSW/pull/4/files) · [포크의 실행 파일](src/main.py)
-
-## 이슈 하나가 반영된 과정
-
-1. **요청** · 팀원이 실행 파일에 드라마 제목을 넣고 README에 줄거리를 요약해 달라는 [이슈 #3](https://github.com/Dicaf25/2025OSSW/issues/3)을 열었습니다.
-2. **수정** · 황대겸이 [실행 파일](src/main.py)과 소개 문서를 수정하고 두 변경을 한 PR로 제출했습니다.
-3. **병합** · [PR #4의 변경 내역](https://github.com/Dicaf25/2025OSSW/pull/4/files)에서 두 파일을 확인할 수 있습니다. [팀의 병합 기록](https://github.com/Dicaf25/2025OSSW/pull/4)
-
-[팀 원본 저장소](https://github.com/Dicaf25/2025OSSW) · [기존 팀 README](https://github.com/unknownamed/2025OSSW/blob/d5fd9703e22f791e2f1da75c73d8a3c3b17c5fea/README.md)
+- [팀 원본 저장소](https://github.com/Dicaf25/2025OSSW)
+- [기존 팀 README](https://github.com/unknownamed/2025OSSW/blob/d5fd9703e22f791e2f1da75c73d8a3c3b17c5fea/README.md)
